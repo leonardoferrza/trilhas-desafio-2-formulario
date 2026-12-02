@@ -20,22 +20,24 @@
                 <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
             </div>
 
-            <form action="#" method="POST">
+            <form id="form-inscricao" action="#" method="POST" novalidate>
                 <h2 class="section-title">Informações do participante</h2>
 
                 <div class="input-group">
                     <label for="nome">Nome completo</label>
-                    <input type="text" id="nome" name="nome" value="Maria Silva" placeholder="Digite seu nome completo">
+                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo">
                 </div>
 
                 <div class="input-group">
                     <label for="nascimento">Data de nascimento</label>
-                    <input type="text" id="nascimento" name="nascimento" value="06/05/2000" placeholder="DD/MM/AAAA">
+                    <input type="text" id="nascimento" name="nascimento" placeholder="DD/MM/AAAA" maxlength="10">
+                    <span class="error-message"></span>
                 </div>
 
                 <div class="input-group">
                     <label for="cpf">CPF</label>
-                    <input type="text" id="cpf" name="cpf" value="123.456.789-00" placeholder="000.000.000-00">
+                    <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" maxlength="14">
+                    <span class="error-message"></span>
                 </div>
 
                 <div class="input-group">
@@ -51,6 +53,18 @@
                             <path d="M1 1.5L6 6.5L11 1.5" stroke="#8F8881" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="nome@email.com">
+                    <span class="error-message"></span>
+                </div>
+
+                <div class="input-group">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(98) 99999-9999">
+                    <span class="error-message"></span>
                 </div>
 
                 <div class="checkbox-group">
@@ -70,7 +84,6 @@
         <!-- Lado Direito: Branding / Ilustração -->
         <section class="illustration-section">
             <div class="illustration-content">
-                
                 <img src="assets/image/ilustracao.svg" alt="Ilustração de um estudante" class="main-illustration">
             </div>
             <div class="logo-footer">
@@ -79,5 +92,6 @@
         </section>
     </main>
 
+    <script src="js/script.js"></script>
 </body>
 </html>
