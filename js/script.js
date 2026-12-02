@@ -90,3 +90,57 @@ function validarCpf() {
     limparErro(inputCpf);
     return true;
 }
+
+// Validação de Data de nascimento: formato DD/MM/AAAA, data existente e não futura
+function validarDataNascimento() {
+    const valor = inputNascimento.value.trim();
+    const regexData = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+    const match = valor.match(regexData);
+
+    if (!match) {
+        mostrarErro(inputNascimento, 'Insira uma data válida no formato DD/MM/AAAA.');
+        return false;
+    }
+
+    const dia = Number(match[1]);
+    const mes = Number(match[2]);
+    const ano = Number(match[3]);
+
+    // Cria a data e verifica se o JS não precisou "corrigir" o dia/mês (ex.: 31/02 vira 03/03)
+    const dataInformada = new Date(ano, mes - 1, dia);
+    const dataExiste =
+        dataInformada.getFullYear() === ano &&
+        dataInformada.getMonth() === mes - 1 &&
+        dataInformada.getDate() === dia;
+
+    if (!dataExiste) {
+        mostrarErro(inputNascimento, 'Essa data de nascimento não existe.');
+        return false;
+    }
+
+    // Zera o horário de hoje para comparar apenas dia, mês e ano
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+
+    if (dataInformada > hoje) {
+        mostrarErro(inputNascimento, 'A data de nascimento não pode ser no futuro.');
+        return false;
+    }
+
+    limparErro(inputNascimento);
+    return true;
+}
+
+// Validação de E-mail: formato com @ e domínio (ex.: nome@email.com)
+function validarEmail() {
+    const valor = inputEmail.value.trim();
+    const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    if (!regexEmail.test(valor)) {
+        mostrarErro(inputEmail, 'Insira um e-mail válido (ex.: nome@email.com).');
+        return false;
+    }
+
+    limparErro(inputEmail);
+    return true;
+}
