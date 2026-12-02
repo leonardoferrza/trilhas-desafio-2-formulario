@@ -91,6 +91,6 @@ Além dos aspectos técnicos, a atividade contribuiu para o desenvolvimento de h
 
 ---
 
-\<p align="center">
-&#x20; Desenvolvido com dedicação durante o Programa Trilhas.
-\</p>
+<p align="center">
+  Desenvolvido com dedicação durante o Programa Trilhas.
+</p>
