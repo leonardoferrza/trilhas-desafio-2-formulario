@@ -144,3 +144,49 @@ function validarEmail() {
     limparErro(inputEmail);
     return true;
 }
+
+const btnCancelar = document.querySelector('.btn-cancel');
+
+// Função auxiliar: revalida enquanto digita apenas se o campo já estiver com erro
+function revalidarSeComErro(input, funcaoValidacao) {
+    if (input.closest('.input-group').classList.contains('error')) {
+        funcaoValidacao();
+    }
+}
+
+// Validação ao sair de cada campo (blur)
+inputNascimento.addEventListener('blur', validarDataNascimento);
+inputCpf.addEventListener('blur', validarCpf);
+inputEmail.addEventListener('blur', validarEmail);
+inputTelefone.addEventListener('blur', validarTelefone);
+
+// Limpa/revalida durante a digitação (input) quando já existe erro visível
+inputNascimento.addEventListener('input', () => revalidarSeComErro(inputNascimento, validarDataNascimento));
+inputCpf.addEventListener('input', () => revalidarSeComErro(inputCpf, validarCpf));
+inputEmail.addEventListener('input', () => revalidarSeComErro(inputEmail, validarEmail));
+inputTelefone.addEventListener('input', () => revalidarSeComErro(inputTelefone, validarTelefone));
+
+// Validação completa ao clicar em "Fazer inscrição"
+form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    // Executa todas as funções separadamente para exibir todos os erros de uma vez
+    const nascimentoValido = validarDataNascimento();
+    const cpfValido = validarCpf();
+    const emailValido = validarEmail();
+    const telefoneValido = validarTelefone();
+
+    if (nascimentoValido && cpfValido && emailValido && telefoneValido) {
+        alert('Inscrição realizada com sucesso!');
+        form.reset();
+    }
+});
+
+// Botão Cancelar: limpa os campos e remove todas as mensagens de erro
+btnCancelar.addEventListener('click', () => {
+    form.reset();
+    limparErro(inputNascimento);
+    limparErro(inputCpf);
+    limparErro(inputEmail);
+    limparErro(inputTelefone);
+});
