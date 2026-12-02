@@ -48,7 +48,9 @@ trilhas-desafio-2-formulario/
 │
 ├── assets/
 │   └── image/
-│       └── logo-trilhas.png
+│       └── Capa.png
+│       └── ilustracao.svg
+│       └── logo-trilhas-inova.svg
 │
 ├── css/
 │   └── style.css
@@ -81,7 +83,7 @@ cd trilhas-desafio-2-formulario
 | Integrante        | GitHub                                               |
 | ----------------- | ---------------------------------------------------- |
 | Leonardo Ferreira | [@leonardoferrza](https://github.com/leonardoferrza) |
-| Vanessa           | [@VanessaO25](https://github.com/VanessaO25)         |
+| Vanessa Matos     | [@VanessaO25](https://github.com/VanessaO25)         |
 
 ## Considerações finais
 
