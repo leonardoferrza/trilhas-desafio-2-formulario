@@ -1,16 +1,19 @@
+<div align="center">
+  <img
+    src="./assets/image/Capa.png"
+    alt="Programa Trilhas — Desafio 2"
+    width="600"
+  >
 
+  <h1>Formulário de Inscrição — Programa Trilhas</h1>
 
-\<div align="center">   \<img src="assets/image/logo-trilhas.png" alt="Logo do Programa Trilhas" width="180"> \</div>
+  <p><strong>Desafio 2 • Desenvolvimento Web</strong></p>
 
-\<h1 align="center">Formulário de Inscrição — Programa Trilhas\</h1>
-
-\<p align="center">
-&#x20; \<strong>Desafio 2 • Desenvolvimento Web\</strong>
-\</p>
-
-\<p align="center">
-&#x20; Projeto desenvolvido como parte das atividades práticas do Programa Trilhas.
-\</p>
+  <p>
+    Projeto desenvolvido como parte das atividades práticas
+    do Programa Trilhas.
+  </p>
+</div>
 
 ---
 
