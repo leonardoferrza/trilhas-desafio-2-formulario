@@ -1,6 +1,6 @@
 
 
-\<div align="center">   \<img src="assets/image/logo-trilhas.png" alt="Logo do Programa Trilhas" width="180"> \</div>
+\<div align="center">   \<img src="assets/image/logo-trilhas.svg" alt="Logo do Programa Trilhas" width="180"> \</div>
 
 \<h1 align="center">Formulário de Inscrição — Programa Trilhas\</h1>
 
@@ -88,6 +88,6 @@ Além dos aspectos técnicos, a atividade contribuiu para o desenvolvimento de h
 
 ---
 
-\<p align="center">
-&#x20; Desenvolvido com dedicação durante o Programa Trilhas.
-\</p>
+<p align="center">
+  Desenvolvido com dedicação durante o Programa Trilhas.
+</p>
