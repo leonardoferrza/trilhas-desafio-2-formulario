@@ -21,3 +21,72 @@ function limparErro(input) {
     inputGroup.classList.remove('error');
     spanErro.textContent = '';
 }
+
+// Validação de Telefone: DDD + número (10 ou 11 dígitos), sem letras
+function validarTelefone() {
+    const valor = inputTelefone.value.trim();
+
+    if (valor === '') {
+        mostrarErro(inputTelefone, 'Insira um número de telefone válido.');
+        return false;
+    }
+
+    if (/[a-zA-Z]/.test(valor)) {
+        mostrarErro(inputTelefone, 'O telefone não pode conter letras.');
+        return false;
+    }
+
+    const apenasNumeros = valor.replace(/\D/g, '');
+
+    if (apenasNumeros.length < 10 || apenasNumeros.length > 11) {
+        mostrarErro(inputTelefone, 'Insira um telefone com DDD (10 ou 11 números).');
+        return false;
+    }
+
+    limparErro(inputTelefone);
+    return true;
+}
+
+// Validação de CPF: 11 dígitos, bloqueio de repetidos e dígitos verificadores
+function validarCpf() {
+    const valor = inputCpf.value.trim();
+    const cpf = valor.replace(/[.\-\s]/g, '');
+
+    if (!/^\d{11}$/.test(cpf)) {
+        mostrarErro(inputCpf, 'O CPF deve conter 11 números.');
+        return false;
+    }
+
+    // Bloqueia sequências repetidas (ex.: 111.111.111-11)
+    if (/^(\d)\1{10}$/.test(cpf)) {
+        mostrarErro(inputCpf, 'Insira um CPF válido.');
+        return false;
+    }
+
+    // Cálculo do 1º dígito verificador
+    let soma = 0;
+    for (let i = 0; i < 9; i++) {
+        soma += Number(cpf[i]) * (10 - i);
+    }
+    let resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) resto = 0;
+    if (resto !== Number(cpf[9])) {
+        mostrarErro(inputCpf, 'Insira um CPF válido.');
+        return false;
+    }
+
+    // Cálculo do 2º dígito verificador
+    soma = 0;
+    for (let i = 0; i < 10; i++) {
+        soma += Number(cpf[i]) * (11 - i);
+    }
+    resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) resto = 0;
+    if (resto !== Number(cpf[10])) {
+        mostrarErro(inputCpf, 'Insira um CPF válido.');
+        return false;
+    }
+
+    limparErro(inputCpf);
+    return true;
+}
